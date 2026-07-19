@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity Run 2026 | UiTM Alor Gajah x ASICS x Kyserun Krew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+/* CSS Document */
+  :root{
+    --purple-deep:#3a1958;
+    --purple-mid:#6b2f95;
+    --purple-bright:#8b3fb5;
+    --lavender-light:#e9d7f5;
+    --lavender-pale:#f3e9fa;
+    --gold:#eab531;
+    --gold-dark:#c8901f;
+    --magenta:#e6357f;
+    --ink:#2a1338;
+    --paper:#fffdf9;
+    --line:rgba(255,255,255,.25);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    letter-spacing:.5px;
+    margin:0;
+  }
+  .wrap{max-width:100%;margin:0px auto;position:relative;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{max-width:100%;display:block;}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- TOP BAR ---------- */
+
+  .topbar{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    padding:16px 18px;background:#fff;border-bottom:solid #eee 1px;
+  }
+  .topbar .brand{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;text-align:center;}
+  .topbar .brand img{width:56px;height:56px;object-fit:contain;}
+  .topbar small{font-size:9px;font-weight:700;letter-spacing:.5px;line-height:1.2;}
+  .topbar .div{width:1px;height:48px;background:#ddd;}
+
+  .titlebar{
+    background:linear-gradient(180deg,#f6eefb,#eddcf7);
+    padding:14px 20px;display:flex;align-items:center;gap:14px;
+  }
+  .titlebar h1{
+    font-size:clamp(24px,6.5vw,32px);
+    background:linear-gradient(180deg,#7d2f9e,#4a1868);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-align:center;flex:1;
+  }
+  .titlebar .uitm-logo{width:64px;height:64px;flex-shrink:0;object-fit:contain;}
+  .titlebar .spacer{width:64px;flex-shrink:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,#3a1758 0%,#5c2680 45%,#7c3aa3 100%);
+    padding:0px 0px 34px 0px;
+    overflow:hidden;
+  }
+  .hero-banner{
+    width:100%;height:auto;display:block;
+  }
+  .hero-content{padding:0px 20px;}
+
+  .cta-row{margin-top:18px;display:flex;justify-content:center;}
+  .btn-register{
+    background:linear-gradient(180deg,#ffe17a,var(--gold-dark));
+    color:#3a1a00;font-weight:800;font-size:14px;letter-spacing:.4px;
+    border:none;border-radius:10px;padding:13px 30px;
+    box-shadow:0 6px 0 #8a5c10, 0 10px 18px rgba(0,0,0,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-register:hover{transform:translateY(-2px);}
+  .btn-register:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5c10;}
+  .btn-register:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+
+  .countdown{
+    display:flex;gap:8px;justify-content:center;margin-top:20px;
+  }
+  .countdown .box{
+    background:rgba(255,255,255,.12);border:solid rgba(255,255,255,.3) 1px;
+    border-radius:10px;padding:8px 4px;min-width:52px;text-align:center;color:#fff;
+  }
+  .countdown .box .num{font-family:'Anton',sans-serif;font-size:20px;color:var(--gold);}
+  .countdown .box .lbl{font-size:8px;letter-spacing:.5px;text-transform:uppercase;opacity:.85;}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:linear-gradient(180deg,#e6d3f2,#d9b9ec);
+    padding:36px 22px 30px;
+  }
+  .about h2{font-size:clamp(24px,7vw,30px);color:var(--purple-deep);line-height:1.05;margin-bottom:14px;}
+  .about p{font-size:14px;line-height:1.7;margin:0px 0px 14px 0px;color:#3a2148;}
+  .about strong{color:var(--purple-deep);}
+  .about ul{margin:0px 0px 14px 0px;padding-left:20px;font-size:14px;line-height:1.7;color:#3a2148;}
+  .about li{margin-bottom:6px;}
+  .about .closer{font-weight:700;color:var(--purple-deep);}
+
+  /* ---------- PROGRAM ---------- */
+  .program{padding:34px 22px 12px;background:var(--paper);}
+  .program h2{font-size:clamp(24px,7vw,28px);color:var(--purple-deep);margin-bottom:20px;}
+  .prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+  .prog-item{
+    display:flex;align-items:center;gap:10px;padding:10px 0px;border-bottom:solid #eee2f5 1px;
+  }
+  .prog-item .num{
+    width:24px;height:24px;border-radius:50%;background:var(--purple-mid);color:#fff;
+    font-family:'Anton',sans-serif;font-size:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .prog-item .txt{
+    flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;
+  }
+  .prog-item .txt .label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;}
+  .prog-item .txt .time{
+    justify-self:end;background:var(--lavender-light);
+    color:var(--purple-deep);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;
+    white-space:nowrap;
+  }
+  @media (max-width:380px){.prog-grid{grid-template-columns:1fr;}}
+
+  /* ---------- ROUTE ---------- */
+  .route{padding:38px 22px;background:var(--paper);}
+  .route h2{font-size:clamp(24px,7vw,28px);color:var(--purple-deep);margin-bottom:16px;}
+  .route-map{
+    overflow:hidden;border:solid #eadffb 1px;
+    box-shadow:0 8px 24px rgba(90,40,120,.12);
+    background:#fbf8ff;
+  }
+  .route-map img{width:100%;height:auto;display:block;}
+  .route-link{
+    display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--purple-mid);font-weight:600;
+    text-decoration:underline;text-underline-offset:2px;width:fit-content;
+  }
+  .route-link:hover{color:var(--purple-deep);}
+  .route-link img{width:18px;height:18px;flex-shrink:0;}
+
+  /* ---------- MERCH ---------- */
+  .merch{padding:36px 22px 30px;background:linear-gradient(180deg,#e6d3f2,#c98fe0);}
+  .merch h2{font-size:clamp(24px,7vw,28px);color:#fff;margin-bottom:18px;text-shadow:2px 2px 0 rgba(0,0,0,.15);}
+  .merch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .merch-card{
+    background:#fff;border-radius:14px;padding:10px 10px 12px;text-align:center;
+    box-shadow:0 8px 18px rgba(60,20,90,.18);
+  }
+  .merch-card .art{
+    border-radius:9px;overflow:hidden;margin-bottom:10px;
+  }
+  .merch-card .art img{width:100%;height:auto;display:block;}
+  .merch-card .name{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.3px;}
+  .merch-note{
+    margin-top:20px;display:flex;align-items:center;gap:16px;
+    background:rgba(255,255,255,.14);border-radius:14px;padding:16px;
+  }
+  .merch-note p{color:#fff;font-size:12.5px;line-height:1.6;margin:0px;flex:1;}
+  .merch-note .qr{width:82px;height:82px;background:#fff;border-radius:8px;flex-shrink:0;padding:6px;}
+  .merch-note .qr img{width:100%;height:100%;object-fit:contain;display:block;}
+
+  /* ---------- REGISTER FORM ---------- */
+  .register{padding:38px 22px;background:var(--paper);}
+  .register h2{font-size:clamp(24px,7vw,28px);color:var(--purple-deep);margin-bottom:6px;}
+  .register p.lead{font-size:13px;color:#5c3a72;margin:0px 0px 18px 0px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--purple-deep);margin-bottom:6px;letter-spacing:.2px;}
+  .field input,.field select{
+    width:100%;padding:11px 13px;border-radius:9px;border:solid #e3cff2 1.5px;
+    font-family:inherit;font-size:13.5px;background:#fbf7fe;color:var(--ink);
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--purple-mid);outline-offset:1px;border-color:var(--purple-mid);}
+  .field .err{color:var(--magenta);font-size:11px;margin-top:5px;display:none;font-weight:600;}
+  .field.invalid input,.field.invalid select{border-color:var(--magenta);}
+  .field.invalid .err{display:block;}
+  .btn-submit{
+    width:100%;background:linear-gradient(180deg,#9c4bc4,#6f2f97);color:#fff;
+    border:none;border-radius:10px;padding:14px;font-weight:800;font-size:14px;letter-spacing:.4px;
+    box-shadow:0 5px 0 #4a1f68;
+  }
+  .btn-submit:hover{filter:brightness(1.05);}
+  .btn-submit:active{transform:translateY(3px);box-shadow:0 2px 0 #4a1f68;}
+  .success-msg{
+    display:none;background:#eefaf0;border:solid #bfe9c8 1.5px;border-radius:12px;
+    padding:18px;text-align:center;color:#1f6b34;
+  }
+  .success-msg strong{display:block;font-family:'Anton',sans-serif;font-size:18px;margin-bottom:4px;color:#1f6b34;}
+  .register form.hidden{display:none;}
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:38px 22px 40px;background:linear-gradient(180deg,#4a1f6e,#2f1348);}
+  .faq h2{font-family:'Anton',sans-serif;font-size:clamp(26px,7vw,30px);color:#fff;margin-bottom:18px;}
+  .faq-item{
+    background:rgba(255,255,255,.06);border:solid rgba(255,255,255,.12) 1px;
+    border-radius:12px;margin-bottom:10px;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:none;color:#fff;
+    padding:15px 46px 15px 16px;font-size:13.5px;font-weight:700;position:relative;
+  }
+  .faq-q::after{
+    content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    font-family:'Anton',sans-serif;font-size:20px;color:var(--gold);transition:transform .2s ease;
+  }
+  .faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .25s ease;
+  }
+  .faq-a p{color:#d8c8e8;font-size:12.5px;line-height:1.7;padding:0px 16px 16px 16px;margin:0px;}
+
+  /* ---------- FOOTER ---------- */
+  .footer{background:#2f1348;padding:30px 22px 26px;text-align:center;}
+  .footer .brand{
+    font-family:'Anton',sans-serif;font-size:clamp(26px,8vw,32px);
+    color:var(--magenta);-webkit-text-stroke:1.5px var(--gold);
+  }
+  .footer .org-lbl{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px;margin-top:16px;}
+  .footer .org{color:#d8c8e8;font-size:12.5px;margin-top:4px;}
+  .footer-bar{
+    border-top:solid rgba(255,255,255,.12) 1px;margin-top:22px;padding-top:18px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:11.5px;color:#d8c8e8;}
+  .footer-links a{font-weight:600;}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-links .sep{opacity:.4;}
+  .footer-contact{font-size:11px;color:#b39cc8;}
+  .footer-copy{font-size:10.5px;color:#8a70a3;margin-top:10px;}
+
+  .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px;z-index:999;}
+  .skip-link:focus{left:10px;top:10px;}
+
+  /* ---------- BACK TO TOP ---------- */
+  .to-top{
+    position:fixed;right:18px;bottom:18px;z-index:500;
+    width:38px;height:38px;border-radius:50%;
+    background:#1c1c1c;
+    color:#fff;border:none;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 0 #000, 0 8px 14px rgba(0,0,0,.35);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:opacity .25s ease, transform .25s ease, visibility .25s ease;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+  .to-top:hover{transform:translateY(-3px);background:#000;}
+  .to-top.show:active{transform:translateY(1px);}
+  .to-top:focus-visible{outline:3px solid var(--purple-mid);outline-offset:3px;}
+  .to-top svg{width:16px;height:16px;}
+  @media (prefers-reduced-motion: reduce){
+    .to-top{transition:opacity .01ms ease;}
+  }
+
+  /* ---------- DESKTOP / LAPTOP ---------- */
+  @media (min-width:900px){
+    .topbar, .titlebar, .hero-content, .about, .program, .route, .merch, .register, .faq, .footer{
+      padding-left:calc(50% - 380px);
+      padding-right:calc(50% - 380px);
+    }
+    .hero-banner{max-width:1000px;margin:0px auto;}
+    .prog-grid{grid-template-columns:1fr 1fr 1fr;}
+    .merch-grid{max-width:640px;margin:0px auto;}
+    .about p, .about ul{font-size:15px;}
+    .titlebar h1{font-size:38px;}
+  }
+  @media (min-width:1300px){
+    .topbar, .titlebar, .hero-content, .about, .program, .route, .merch, .register, .faq, .footer{
+      padding-left:calc(50% - 500px);
+      padding-right:calc(50% - 500px);
+    }
+    .hero-banner{max-width:1200px;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#register" class="skip-link">Skip to registration form</a>
+
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand"><img src="images/asics-running-club-logo.png" alt="ASICS Running Club logo"><small>ASICS RUNNING<br>CLUB</small></div>
+    <div class="div"></div>
+    <div class="brand"><img src="images/uitm-crest.jpg" alt="Universiti Teknologi MARA crest"><small>UNIVERSITI TEKNOLOGI<br>MARA</small></div>
+    <div class="div"></div>
+    <div class="brand"><img src="images/kyserun-krew-logo.png" alt="Kyserun Krew Kuala Lumpur logo"><small>KYSERUN<br>KREW</small></div>
+  </header>
+
+  <div class="titlebar">
+    <img class="uitm-logo" src="images/uitm-logo.png" alt="Universiti Teknologi MARA logo">
+    <h1>UNITY RUN 2026</h1>
+    <div class="spacer" aria-hidden="true"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <img class="hero-banner" src="images/unity-run-banner.jpg" alt="Unity Run 2026 — ASICS Running Club, UiTM, and Kyserun Krew. Registration now open. Join the Krew.">
+
+    <div class="hero-content">
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="box"><div class="num" id="cd-d">--</div><div class="lbl">Days</div></div>
+        <div class="box"><div class="num" id="cd-h">--</div><div class="lbl">Hrs</div></div>
+        <div class="box"><div class="num" id="cd-m">--</div><div class="lbl">Min</div></div>
+        <div class="box"><div class="num" id="cd-s">--</div><div class="lbl">Sec</div></div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-register" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Register Here</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <h2>Rekindle the stride,<br>united as one!</h2>
+    <p>We are bringing back the energy! <strong>The Unity Run 2026</strong> is more than just a race; it's a celebration of community, health, and campus spirit. Whether you're a seasoned marathoner or just here for a morning stroll with friends, this is your time to shine.</p>
+    <p>This year, we are taking over the scenic routes of <strong>UiTM Campus Alor Gajah</strong> in an exclusive collaboration between <strong>Kyserun Krew</strong>, <strong>ASICS Running Club</strong>, and <strong>UiTM</strong>. Expect high-energy vibes, beautiful views, and a crowd like no other.</p>
+    <p><strong>Why join?</strong></p>
+    <ul>
+      <li><strong>Finishers' Glory:</strong> Exclusive custom-designed medals for ALL participants who cross the finish line.</li>
+      <li><strong>Early Bird Perk:</strong> The first 100 registrants get a limited-edition "Unity Stride" event t-shirt.</li>
+      <li><strong>Community Vibe:</strong> Meet fellow runners and students in a massive celebration of fitness.</li>
+    </ul>
+    <p class="closer">Let's make every step count. See you at the starting line!</p>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="program">
+    <h2>Program tentative</h2>
+    <div class="prog-grid">
+      <div class="prog-item"><div class="num">1</div><div class="txt"><span class="label">Reporting &amp; Check-In</span><span class="time">06:30 AM</span></div></div>
+      <div class="prog-item"><div class="num">2</div><div class="txt"><span class="label">Unity Warm-Up Session</span><span class="time">06:45 AM</span></div></div>
+      <div class="prog-item"><div class="num">3</div><div class="txt"><span class="label">The Flag-Off</span><span class="time">07:00 AM</span></div></div>
+      <div class="prog-item"><div class="num">4</div><div class="txt"><span class="label">The Finish Line</span><span class="time">08:30 AM</span></div></div>
+      <div class="prog-item"><div class="num">5</div><div class="txt"><span class="label">Cool Down &amp; Recovery</span><span class="time">08:45 AM</span></div></div>
+      <div class="prog-item"><div class="num">6</div><div class="txt"><span class="label">Opening Ceremony</span><span class="time">09:00 AM</span></div></div>
+      <div class="prog-item"><div class="num">7</div><div class="txt"><span class="label">Lucky Draw &amp; Awards</span><span class="time">09:15 AM</span></div></div>
+      <div class="prog-item"><div class="num">8</div><div class="txt"><span class="label">Closing Photography</span><span class="time">09:45 AM</span></div></div>
+      <div class="prog-item"><div class="num">9</div><div class="txt"><span class="label">Dismissal</span><span class="time">10:00 AM</span></div></div>
+    </div>
+  </section>
+
+  <!-- ROUTE -->
+  <section class="route">
+    <h2>Running route</h2>
+    <div class="route-map">
+      <img src="images/route-map.png" alt="Map of the Unity Run 2026 route around UiTM Campus Alor Gajah, marked with a blue dotted line looping through the campus">
+    </div>
+    <a class="route-link" href="https://maps.app.goo.gl/ByMgGiBnkWhTP6ec9" target="_blank" rel="noopener noreferrer">
+      <img src="images/maps-pin.png" alt="Google Maps pin">
+      View the full route on Google Maps
+    </a>
+  </section>
+
+  <!-- MERCH -->
+  <section class="merch">
+    <h2>2026 Unity Run merch</h2>
+    <div class="merch-grid">
+      <div class="merch-card">
+        <div class="art"><img src="images/merch-tshirt.png" alt="Unity Run 2026 official t-shirt, purple with event logos and a running illustration"></div>
+        <div class="name">Unity Run T-Shirt</div>
+      </div>
+      <div class="merch-card">
+        <div class="art"><img src="images/merch-cap.png" alt="Unity Run 2026 official cap, purple with event logos and a running illustration"></div>
+        <div class="name">Unity Run Cap</div>
+      </div>
+      <div class="merch-card">
+        <div class="art"><img src="images/merch-medal.png" alt="Unity Run 2026 finisher medal on a purple lanyard"></div>
+        <div class="name">Finisher Medal</div>
+      </div>
+      <div class="merch-card">
+        <div class="art"><img src="images/merch-lanyard.png" alt="Unity Run 2026 event lanyard with card holder"></div>
+        <div class="name">Event Lanyard</div>
+      </div>
+    </div>
+    <div class="merch-note">
+      <p>Our commemorative merchandise is designed to celebrate the spirit of community and fitness. For more information or support, please reach out to us by scanning the code beside.</p>
+      <div class="qr">
+        <img src="images/merch-qr.png" alt="QR code to contact Unity Run 2026 organizers for merchandise information or support">
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="register" id="register">
+    <h2>Register now</h2>
+    <p class="lead">Secure your bib for 21 August 2026 — early birds get the limited-edition Unity Stride t-shirt.</p>
+
+    <form id="regForm" novalidate>
+      <div class="field" id="f-name">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="As per IC / Passport" required>
+        <span class="err">Please enter your full name.</span>
+      </div>
+      <div class="field" id="f-email">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <span class="err">Please enter a valid email address.</span>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+60 11-2345 6789" required>
+        <span class="err">Please enter a valid phone number.</span>
+      </div>
+      <div class="field" id="f-cat">
+        <label for="category">Runner category</label>
+        <select id="category" name="category" required>
+          <option value="">Select a category</option>
+          <option>UiTM Student</option>
+          <option>UiTM Staff</option>
+          <option>Public / Community Runner</option>
+        </select>
+        <span class="err">Please select a category.</span>
+      </div>
+      <button type="submit" class="btn-submit">Confirm Registration</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <strong>You're on the start list! 🎉</strong>
+      Check your inbox for your bib confirmation and event details. See you on 21 August 2026!
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>FAQ</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Who can participate in the Unity Run 2026?</button>
+      <div class="faq-a"><p>The event is open to everyone! This includes all UiTM Alor Gajah students, staff, and the local community. Whether you are a competitive runner or just want to enjoy a morning walk with friends, you are welcome to join the movement.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">What do I get upon finishing the race?</button>
+      <div class="faq-a"><p>Every participant who successfully crosses the finish line will receive an exclusive, custom-designed finisher medal to celebrate their achievement. Additionally, the first 100 people to register will receive a limited-edition "Unity Stride" commemorative t-shirt.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">Where exactly is the starting point and what time should I be there?</button>
+      <div class="faq-a"><p>The run will kick off at the UiTM Alor Gajah Sports Complex (Padang Richiamo area). You should arrive by 06:30 AM for check-in and reporting, as the official flag-off is scheduled for 07:00 AM sharp on 21 August 2026.</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="brand">UNITY RUN 2026</div>
+    <div class="org-lbl">ORGANIZED BY</div>
+    <div class="org">UiTM Alor Gajah &times; ASICS &times; Kyserun Krew</div>
+
+    <div class="footer-bar">
+      <div class="footer-links">
+        <a href="#top">Quick Links</a><span class="sep">|</span>
+        <a href="mailto:uitm_ag@event.com">Contact Us</a><span class="sep">|</span>
+        <a href="#register">Follow the Stride</a><span class="sep">|</span>
+        <a href="#register">Register Now</a>
+      </div>
+      <div class="footer-contact">
+        uitm_ag@event.com &nbsp;|&nbsp; [IG] [FB] [TT] &nbsp;|&nbsp; +60 11-55830515 &nbsp;|&nbsp; #UnityRun2026
+      </div>
+      <div class="footer-copy">© 2026 Unity Run. Designed for the Lendu Campus Community.</div>
+    </div>
+  </footer>
+
+</div>
+
+<button class="to-top" id="toTopBtn" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script>
+  // ---- Countdown to 21 Aug 2026, 07:00 (event flag-off) ----
+  const target = new Date('2026-08-21T07:00:00+08:00').getTime();
+  function tick(){
+    const now = Date.now();
+    let diff = target - now;
+    if(diff < 0) diff = 0;
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        if(o!==item){
+          o.classList.remove('open');
+          o.querySelector('.faq-a').style.maxHeight = null;
+          o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        ans.style.maxHeight = null;
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // ---- Register form validation ----
+  const form = document.getElementById('regForm');
+  const phonePattern = /^[+0-9\s-]{7,16}$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setInvalid(fieldId, invalid){
+    const el = document.getElementById(fieldId);
+    el.classList.toggle('invalid', invalid);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const name = document.getElementById('name').value.trim();
+    if(name.length < 2){ setInvalid('f-name', true); valid = false; } else setInvalid('f-name', false);
+
+    const email = document.getElementById('email').value.trim();
+    if(!emailPattern.test(email)){ setInvalid('f-email', true); valid = false; } else setInvalid('f-email', false);
+
+    const phone = document.getElementById('phone').value.trim();
+    if(!phonePattern.test(phone)){ setInvalid('f-phone', true); valid = false; } else setInvalid('f-phone', false);
+
+    const category = document.getElementById('category').value;
+    if(!category){ setInvalid('f-cat', true); valid = false; } else setInvalid('f-cat', false);
+
+    if(!valid){
+      const firstInvalid = form.querySelector('.field.invalid input, .field.invalid select');
+      if(firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    form.classList.add('hidden');
+    document.getElementById('successMsg').style.display = 'block';
+  });
+
+  // ---- Back to top button ----
+  const toTopBtn = document.getElementById('toTopBtn');
+  function toggleToTop(){
+    if(window.scrollY > 400){
+      toTopBtn.classList.add('show');
+    } else {
+      toTopBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', toggleToTop, {passive:true});
+  toggleToTop();
+
+  toTopBtn.addEventListener('click', ()=>{
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
